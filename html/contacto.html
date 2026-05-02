@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Vive León</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="../index.html#inicio" aria-label="Inicio Vive León">
+            <span class="brand-icon">
+                <i data-lucide="map-pin"></i>
+            </span>
+            <span>
+                <strong>Vive León</strong>
+                <small>Nicaragua</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a href="../index.html#inicio">Inicio</a>
+            <a href="destinos.html">Destinos</a>
+            <a href="gastronomia.html">Gastronomía</a>
+            <a href="actividades.html">Actividades</a>
+            <a class="active" href="contacto.html">Contacto</a>
+        </nav>
+
+        <div class="header-actions" aria-label="Acciones rápidas">
+            <button class="language-button" type="button" aria-label="Cambiar idioma">
+                <i data-lucide="globe-2"></i>
+                <span>ES</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero contact-page-hero">
+            <div>
+                <span class="hero-round-icon"><i data-lucide="message-circle"></i></span>
+                <h1>Contacto</h1>
+                <p>¿Tienes preguntas o necesitas información? Estamos aquí para ayudarte a planificar tu visita perfecta a León.</p>
+            </div>
+        </section>
+
+        <section class="contact-page-section">
+            <div class="contact-layout">
+                <form class="contact-form" action="mailto:info@viveleon.com.ni" method="post" enctype="text/plain">
+                    <h2>Envíanos un mensaje</h2>
+
+                    <label for="nombre">Nombre completo *</label>
+                    <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+
+                    <label for="correo">Correo electrónico *</label>
+                    <input id="correo" name="correo" type="email" placeholder="tu@email.com" required>
+
+                    <label for="asunto">Asunto *</label>
+                    <input id="asunto" name="asunto" type="text" placeholder="Motivo de tu consulta" required>
+
+                    <label for="mensaje">Mensaje *</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos cómo podemos ayudarte..." required></textarea>
+
+                    <button type="submit"><i data-lucide="send"></i> Enviar mensaje</button>
+
+                    <section class="reviews-panel" aria-labelledby="opiniones-clientes">
+                        <h3 id="opiniones-clientes">Comentarios y reseñas</h3>
+                        <div class="reviews-list">
+                            <article class="review-card">
+                                <h4>Allan Josue Mena</h4>
+                                <div class="review-stars" aria-label="5 de 5 estrellas">
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                </div>
+                                <p>Muy buena pagina web, sencilla de utilizar y me ayudó mucho con mi visita a león</p>
+                            </article>
+
+                            <article class="review-card">
+                                <h4>Diego Armando Lara</h4>
+                                <div class="review-stars" aria-label="5 de 5 estrellas">
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                </div>
+                                <p>Recomendado, todo claro y bien organizado.</p>
+                            </article>
+
+                            <article class="review-card">
+                                <h4>Mynor Guido</h4>
+                                <div class="review-stars" aria-label="4 de 5 estrellas">
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                    <i data-lucide="star"></i>
+                                    <i class="star-muted" data-lucide="star"></i>
+                                </div>
+                                <p>Excelente servicio y atencion, muy buena pagina.</p>
+                            </article>
+                        </div>
+                    </section>
+                </form>
+
+                <div class="contact-side">
+                    <section class="contact-info-card" aria-labelledby="info-contacto">
+                        <h2 id="info-contacto">Información de contacto</h2>
+
+                        <article class="contact-info-item">
+                            <span><i data-lucide="map-pin"></i></span>
+                            <div>
+                                <h3>Dirección</h3>
+                                <p>Calle Central #123<br>León, Nicaragua</p>
+                            </div>
+                        </article>
+
+                        <article class="contact-info-item">
+                            <span><i data-lucide="phone"></i></span>
+                            <div>
+                                <h3>Teléfonos</h3>
+                                <p>+505 7740-9289<br>+505 5746-1593</p>
+                            </div>
+                        </article>
+
+                        <article class="contact-info-item">
+                            <span><i data-lucide="mail"></i></span>
+                            <div>
+                                <h3>Correo electrónico</h3>
+                                <p>info@viveleon.com.ni<br>reservas@viveleon.com.ni</p>
+                            </div>
+                        </article>
+                    </section>
+
+                    <section class="contact-social-card">
+                        <h2>Síguenos</h2>
+                        <p>Mantente al día con las últimas noticias, ofertas y eventos en nuestras redes sociales.</p>
+                        <div class="contact-social-links" aria-label="Redes sociales">
+                            <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                            <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                        </div>
+                    </section>
+
+                    <section class="hours-card">
+                        <h2>Horarios de atención</h2>
+                        <dl>
+                            <div>
+                                <dt>Lunes - Viernes:</dt>
+                                <dd>8:00 AM - 6:00 PM</dd>
+                            </div>
+                            <div>
+                                <dt>Sábados:</dt>
+                                <dd>9:00 AM - 4:00 PM</dd>
+                            </div>
+                            <div>
+                                <dt>Domingos:</dt>
+                                <dd>Cerrado</dd>
+                            </div>
+                        </dl>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="section-heading">
+                <h2>Preguntas Frecuentes</h2>
+                <p>Respuestas a las dudas más comunes</p>
+            </div>
+
+            <div class="faq-grid">
+                <article class="faq-card">
+                    <h3>¿Cuál es la mejor época para visitar?</h3>
+                    <p>La temporada seca, de noviembre a abril, es ideal, pero León se puede visitar todo el año.</p>
+                </article>
+
+                <article class="faq-card">
+                    <h3>¿Necesito reservar con anticipación?</h3>
+                    <p>Se recomienda reservar tours y actividades con 2-3 días de anticipación, especialmente en temporada alta.</p>
+                </article>
+
+                <article class="faq-card">
+                    <h3>¿Hay transporte desde Managua?</h3>
+                    <p>Sí, hay buses frecuentes y podemos organizar transporte privado desde el aeropuerto.</p>
+                </article>
+
+                <article class="faq-card">
+                    <h3>¿Aceptan pagos con tarjeta?</h3>
+                    <p>La mayoría de tours aceptan tarjeta, pero se recomienda llevar efectivo para mercados y comida callejera.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h2>Vive León</h2>
+                <p>Descubre la belleza colonial, volcanes impresionantes y playas paradisíacas de León, Nicaragua. Tu aventura comienza aquí.</p>
+                <p class="footer-line"><i data-lucide="map-pin"></i> Calle Central, León, Nicaragua</p>
+            </div>
+
+            <div>
+                <h2>Enlaces Rápidos</h2>
+                <nav class="footer-links" aria-label="Enlaces rápidos">
+                    <a href="../index.html#inicio">Inicio</a>
+                    <a href="destinos.html">Destinos</a>
+                    <a href="gastronomia.html">Gastronomía</a>
+                    <a href="actividades.html">Actividades</a>
+                </nav>
+            </div>
+
+            <div>
+                <h2>Contacto</h2>
+                <div class="footer-contact">
+                    <p><i data-lucide="phone"></i> +505 7740-9289</p>
+                    <p><i data-lucide="phone"></i> +505 5746-1593</p>
+                    <p><i data-lucide="mail"></i> info@viveleon.com.ni</p>
+                </div>
+            </div>
+
+            <div>
+                <h2>Síguenos</h2>
+                <div class="social-links" aria-label="Redes sociales">
+                    <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <p class="copyright">© 2026 Vive León, Nicaragua. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>

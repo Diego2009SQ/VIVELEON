@@ -1,0 +1,2401 @@
+:root {
+    --orange: #ff4b0b;
+    --orange-dark: #ec3500;
+    --red: #f60508;
+    --ink: #111827;
+    --text: #4b5563;
+    --muted: #f6f7f9;
+    --white: #ffffff;
+    --shadow: 0 16px 32px rgba(17, 24, 39, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding-top: 100px;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--white);
+}
+
+body,
+.site-header {
+    min-width: 320px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+}
+
+main > section {
+    scroll-margin-top: 120px;
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    min-height: 100px;
+    padding: 18px 38px 18px 20px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 1px 0 rgba(17, 24, 39, 0.08);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    color: var(--white);
+    background: var(--orange);
+    border-radius: 12px;
+}
+
+.brand-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.5;
+}
+
+.brand strong {
+    display: block;
+    font-size: 25px;
+    line-height: 1.1;
+}
+
+.brand small {
+    display: block;
+    margin-top: 6px;
+    color: var(--text);
+    font-size: 18px;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 38px;
+    color: #374151;
+    font-size: 20px;
+}
+
+.main-nav a {
+    transition: color 180ms ease;
+}
+
+.main-nav a:hover,
+.main-nav .active {
+    color: var(--orange);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    color: #3f4b5c;
+}
+
+.language-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.header-actions svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 2.2;
+}
+
+.hero {
+    position: relative;
+    min-height: 755px;
+    display: flex;
+    align-items: center;
+    padding: 80px 20px;
+    overflow: hidden;
+    color: var(--white);
+    background:
+        linear-gradient(90deg, rgba(0, 31, 51, 0.86) 0%, rgba(0, 43, 71, 0.6) 42%, rgba(0, 0, 0, 0.1) 100%),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Street%20in%20Le%C3%B3n%2C%20Nicaragua%206.jpg?width=1920") center / cover;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    margin: 0 0 24px;
+    font-size: clamp(52px, 6vw, 76px);
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0;
+    font-size: clamp(24px, 3vw, 31px);
+    line-height: 1.35;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 44px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    min-width: 170px;
+    padding: 16px 32px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.button-primary {
+    color: var(--white);
+    background: #ff6a00;
+}
+
+.button-muted {
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+}
+
+.button-light {
+    color: var(--ink);
+    background: #f0f1f4;
+}
+
+.button-outline {
+    border: 2px solid #d8dee8;
+    background: var(--white);
+}
+
+.page-hero {
+    min-height: 354px;
+    display: flex;
+    align-items: center;
+    padding: 70px 20px;
+    color: var(--white);
+    background: linear-gradient(125deg, #ff7a00 0%, #ff3a12 48%, #ed000b 100%);
+}
+
+.page-hero > div {
+    width: 100%;
+    max-width: 1880px;
+    margin: 0 auto;
+}
+
+.page-hero h1 {
+    margin: 0 0 24px;
+    font-size: clamp(46px, 5vw, 60px);
+    line-height: 1.1;
+    letter-spacing: 0;
+}
+
+.page-hero p {
+    max-width: 980px;
+    margin: 0;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.35;
+}
+
+.hero-round-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    margin-bottom: 30px;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+}
+
+.hero-round-icon svg {
+    width: 38px;
+    height: 38px;
+    stroke-width: 2.3;
+}
+
+.section {
+    padding: 78px 20px 10px;
+}
+
+.section-soft {
+    background: var(--muted);
+}
+
+.section-heading {
+    max-width: 900px;
+    margin: 0 auto 58px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(38px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: 0;
+}
+
+.section-heading p {
+    margin: 26px 0 0;
+    color: var(--text);
+    font-size: 24px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 38px;
+    max-width: 1880px;
+    margin: 0 auto;
+}
+
+.destination-card {
+    overflow: hidden;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.image-wrap {
+    position: relative;
+    height: 323px;
+    overflow: hidden;
+}
+
+.image-wrap img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.rating {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 8px 16px;
+    color: #111827;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 999px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.rating svg {
+    width: 21px;
+    height: 21px;
+    fill: #f6a900;
+    color: #f6a900;
+}
+
+.card-body {
+    padding: 28px 30px 34px;
+}
+
+.card-body h3 {
+    margin: 0 0 16px;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.card-body p {
+    margin: 0 0 28px;
+    color: var(--text);
+    font-size: 22px;
+}
+
+.card-body a,
+.section-link,
+.food-overlay a,
+.activity-card a {
+    color: var(--orange-dark);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.section-link {
+    display: table;
+    margin: 50px auto 0;
+    text-align: center;
+}
+
+.gastronomy {
+    padding-top: 118px;
+    padding-bottom: 72px;
+    background: var(--white);
+}
+
+.section-icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 26px;
+    color: var(--orange);
+    background: #ffecd5;
+    border-radius: 50%;
+}
+
+.section-icon svg {
+    width: 38px;
+    height: 38px;
+    stroke-width: 2.4;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    max-width: 1130px;
+    margin: 0 auto;
+}
+
+.food-card {
+    position: relative;
+    min-height: 405px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #111827;
+}
+
+.food-card img {
+    height: 100%;
+    min-height: 405px;
+    object-fit: cover;
+}
+
+.food-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.76));
+}
+
+.food-overlay {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 34px;
+    z-index: 1;
+    color: var(--white);
+}
+
+.food-overlay h3 {
+    margin: 0 0 16px;
+    font-size: 32px;
+}
+
+.food-overlay a {
+    color: #ff8a00;
+}
+
+.activities {
+    padding: 78px 20px 82px;
+    color: var(--white);
+    background: linear-gradient(125deg, #ff6500 0%, #ff3e13 46%, #ed000b 100%);
+}
+
+.section-heading-light {
+    margin-bottom: 66px;
+}
+
+.section-heading-light h2,
+.section-heading-light p {
+    color: var(--white);
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    max-width: 1130px;
+    margin: 0 auto;
+}
+
+.activity-card {
+    min-height: 292px;
+    padding: 42px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.activity-card > svg {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 26px;
+    color: var(--white);
+    stroke-width: 2.2;
+}
+
+.activity-card h3 {
+    margin: 0 0 16px;
+    font-size: 32px;
+}
+
+.activity-card p {
+    margin: 0 0 28px;
+    font-size: 21px;
+    line-height: 1.45;
+}
+
+.activity-card a {
+    color: var(--white);
+}
+
+.destinations-page {
+    padding: 80px 20px;
+    background: var(--muted);
+}
+
+.tour-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    max-width: 1880px;
+    margin: 0 auto;
+}
+
+.tour-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.tour-image {
+    position: relative;
+    height: 323px;
+    overflow: hidden;
+}
+
+.tour-image img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.tour-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    max-width: calc(100% - 136px);
+    padding: 8px 16px;
+    color: var(--white);
+    background: #ff6500;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.tour-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+}
+
+.tour-body h2 {
+    margin: 0 0 18px;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.tour-body > p {
+    margin: 0 0 24px;
+    color: var(--text);
+    font-size: 21px;
+    line-height: 1.45;
+}
+
+.tour-meta {
+    display: grid;
+    gap: 16px;
+    margin-top: auto;
+    margin-bottom: 24px;
+}
+
+.tour-meta span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #374151;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.tour-meta svg {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    color: #ff6500;
+    stroke-width: 2.2;
+}
+
+.map-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 20px;
+    color: var(--white);
+    background: #ff6500;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.map-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+.help-cta {
+    padding: 82px 20px 80px;
+    text-align: center;
+    background: var(--white);
+}
+
+.help-cta h2 {
+    margin: 0 0 34px;
+    font-size: clamp(34px, 4vw, 42px);
+    line-height: 1.15;
+}
+
+.help-cta p {
+    max-width: 1050px;
+    margin: 0 auto;
+    color: var(--text);
+    font-size: 24px;
+    line-height: 1.45;
+}
+
+.help-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 44px;
+}
+
+.food-page-section {
+    padding: 78px 20px 80px;
+    background: var(--muted);
+}
+
+.dish-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    max-width: 1880px;
+    margin: 0 auto;
+}
+
+.dish-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.dish-image {
+    position: relative;
+    height: 282px;
+    overflow: hidden;
+}
+
+.dish-image img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.dish-image span {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    max-width: calc(100% - 40px);
+    padding: 8px 16px;
+    color: var(--white);
+    background: #ff6500;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.dish-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 30px 30px;
+}
+
+.dish-body h2 {
+    margin: 0 0 20px;
+    font-size: 31px;
+    line-height: 1.2;
+}
+
+.dish-body > p {
+    margin: 0 0 26px;
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.dish-meta {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.dish-meta span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #374151;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.dish-meta svg {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    stroke-width: 2.2;
+}
+
+.dish-meta span:nth-child(1) svg {
+    color: #ff6500;
+}
+
+.dish-meta span:nth-child(2) svg {
+    color: #00b34d;
+}
+
+.dish-meta span:nth-child(3) svg {
+    color: #2378ff;
+}
+
+.restaurant-section {
+    padding: 82px 20px 72px;
+    background: var(--white);
+}
+
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1130px;
+    margin: 0 auto;
+}
+
+.restaurant-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 134px;
+    gap: 24px;
+    padding: 30px 32px;
+    background: #fffaf4;
+    border: 2px solid #ffe3c2;
+    border-radius: 14px;
+}
+
+.restaurant-card h3 {
+    margin: 0 0 16px;
+    font-size: 27px;
+    line-height: 1.2;
+}
+
+.restaurant-card p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: var(--text);
+    font-size: 18px;
+}
+
+.restaurant-card p svg {
+    width: 22px;
+    height: 22px;
+    color: #ff6500;
+}
+
+.restaurant-card > span {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: var(--white);
+    background: #ff6500;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.food-tips {
+    padding: 78px 20px 82px;
+    color: var(--white);
+    background: linear-gradient(125deg, #ff6500 0%, #ff3e13 48%, #ed000b 100%);
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1130px;
+    margin: 0 auto;
+}
+
+.tip-card {
+    min-height: 322px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.13);
+    border-radius: 14px;
+}
+
+.tip-card > span {
+    display: block;
+    margin-bottom: 22px;
+    font-size: 42px;
+}
+
+.tip-card h3 {
+    margin: 0 0 14px;
+    font-size: 28px;
+}
+
+.tip-card p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.55;
+}
+
+.food-tour-section {
+    padding: 96px 20px 80px;
+    background: var(--muted);
+    border-top: 4px solid var(--orange-dark);
+}
+
+.food-tour-card {
+    max-width: 970px;
+    margin: 0 auto;
+    padding: 58px 48px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff8ef, #fff4f4);
+    border: 2px solid #ffc985;
+    border-radius: 16px;
+}
+
+.food-tour-card h2 {
+    margin: 0 0 24px;
+    font-size: clamp(34px, 4vw, 42px);
+    line-height: 1.15;
+}
+
+.food-tour-card p {
+    max-width: 740px;
+    margin: 0 auto 44px;
+    color: var(--text);
+    font-size: 23px;
+    line-height: 1.55;
+}
+
+.activity-page-section {
+    padding: 78px 20px 80px;
+    background: var(--muted);
+}
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    max-width: 1880px;
+    margin: 0 auto;
+}
+
+.experience-card {
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.experience-image {
+    position: relative;
+    min-height: 472px;
+    overflow: hidden;
+}
+
+.experience-image img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.experience-image > span {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    color: var(--white);
+    background: #ff6500;
+    border-radius: 50%;
+}
+
+.experience-image svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 2.2;
+}
+
+.experience-body {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 30px;
+}
+
+.experience-body h2 {
+    margin: 0 0 18px;
+    font-size: 31px;
+    line-height: 1.25;
+}
+
+.experience-body > p {
+    margin: 0 0 24px;
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.55;
+}
+
+.experience-meta {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.experience-meta span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #374151;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.experience-meta svg {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    stroke-width: 2.2;
+}
+
+.price-conversion {
+    display: block;
+    margin-top: 4px;
+    color: var(--text);
+    font-size: 0.9em;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.experience-meta span:nth-child(1) svg {
+    color: #2378ff;
+}
+
+.experience-meta span:nth-child(2) svg {
+    color: #00a344;
+}
+
+.experience-meta span:nth-child(3) svg {
+    color: #9a4cff;
+}
+
+.level-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    margin: 20px 0 22px;
+    padding: 7px 16px;
+    color: #a33400;
+    background: #ffecd5;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.include-block {
+    margin-bottom: 24px;
+}
+
+.include-block strong {
+    display: block;
+    margin-bottom: 12px;
+    color: #374151;
+}
+
+.include-block div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.include-block span {
+    display: inline-flex;
+    padding: 7px 10px;
+    color: #374151;
+    background: #f0f1f4;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.operator-section {
+    padding: 82px 20px 72px;
+    background: var(--white);
+}
+
+.operator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1130px;
+    margin: 0 auto;
+}
+
+.operator-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 130px;
+    padding: 28px 32px;
+    background: #fffaf4;
+    border: 2px solid #ffe3c2;
+    border-radius: 14px;
+}
+
+.operator-card > span {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    color: var(--white);
+    background: #ff6500;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.operator-card h3 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.operator-card p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--text);
+    font-size: 18px;
+}
+
+.operator-card svg {
+    width: 22px;
+    height: 22px;
+    color: #ff6500;
+}
+
+.adventure-tips {
+    padding: 78px 20px 82px;
+    color: var(--white);
+    background: linear-gradient(125deg, #ff6500 0%, #ff3e13 48%, #ed000b 100%);
+}
+
+.adventure-tips-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1296px;
+    margin: 0 auto;
+}
+
+.adventure-tip-card {
+    min-height: 246px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.13);
+    border-radius: 14px;
+}
+
+.adventure-tip-card > span {
+    display: block;
+    margin-bottom: 24px;
+    font-size: 38px;
+}
+
+.adventure-tip-card h3 {
+    margin: 0 0 16px;
+    font-size: 25px;
+}
+
+.adventure-tip-card p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.package-section {
+    padding: 96px 20px 80px;
+    background: var(--muted);
+}
+
+.package-card {
+    max-width: 970px;
+    margin: 0 auto;
+    padding: 58px 48px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff8ef, #fff4f4);
+    border: 2px solid #ffc985;
+    border-radius: 16px;
+}
+
+.package-card h2 {
+    margin: 0 0 24px;
+    font-size: clamp(34px, 4vw, 42px);
+    line-height: 1.15;
+}
+
+.package-card p {
+    max-width: 770px;
+    margin: 0 auto 44px;
+    color: var(--text);
+    font-size: 23px;
+    line-height: 1.55;
+}
+
+.package-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contact-page-section {
+    padding: 80px 20px;
+    background: var(--muted);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 0.90fr);
+    gap: 58px;
+    max-width: 1650px;
+    margin: 0 auto;
+}
+
+
+.contact-form,
+.contact-info-card,
+.hours-card {
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.contact-form {
+    padding: 42px 40px 46px;
+}
+
+.contact-form h2,
+.contact-info-card h2,
+.contact-social-card h2,
+.hours-card h2 {
+    margin: 0 0 32px;
+    color: var(--ink);
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.contact-form label {
+    display: block;
+    margin: 0 0 14px;
+    color: #374151;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    margin-bottom: 32px;
+    padding: 18px 20px;
+    border: 2px solid #e0e5ec;
+    border-radius: 12px;
+    color: var(--ink);
+    background: var(--white);
+    font: inherit;
+    font-size: 20px;
+    outline: 0;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.contact-form input {
+    min-height: 64px;
+}
+
+.contact-form textarea {
+    min-height: 216px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 4px rgba(255, 75, 11, 0.12);
+}
+
+.contact-form button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 62px;
+    border: 0;
+    color: var(--white);
+    background: #ff6500;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contact-form button svg {
+    width: 24px;
+    height: 24px;
+}
+
+.reviews-panel {
+    margin-top: 34px;
+    padding: 26px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.reviews-panel h3 {
+    margin: 0 0 18px;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.reviews-list {
+    display: grid;
+    gap: 14px;
+}
+
+.review-card {
+    padding: 18px;
+    background: var(--white);
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.review-card h4 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+.review-stars {
+    display: flex;
+    margin-bottom: 10px;
+    gap: 6px;
+    color: #f6a900;
+}
+
+.review-stars svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    stroke-width: 1.8;
+}
+
+.review-stars .star-muted {
+    color: #d1d5db;
+}
+
+.review-card p {
+    margin: 0;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.contact-side {
+    display: grid;
+    gap: 30px;
+}
+
+.contact-info-card,
+.hours-card {
+    padding: 42px 40px;
+}
+
+.contact-info-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 22px;
+    margin-top: 34px;
+}
+
+.contact-info-item:first-of-type {
+    margin-top: 0;
+}
+
+.contact-info-item > span {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    color: var(--orange);
+    background: #ffecd5;
+    border-radius: 50%;
+}
+
+.contact-info-item svg {
+    width: 30px;
+    height: 30px;
+    stroke-width: 2.2;
+}
+
+.contact-info-item h3 {
+    margin: 0 0 10px;
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+.contact-info-item p {
+    margin: 0;
+    color: var(--text);
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.contact-social-card {
+    padding: 42px 40px;
+    color: var(--white);
+    background: linear-gradient(125deg, #ff6500 0%, #ff3e13 48%, #ed000b 100%);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.contact-social-card h2 {
+    margin-bottom: 22px;
+    color: var(--white);
+}
+
+.contact-social-card p {
+    max-width: 560px;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.45;
+}
+
+.contact-social-links {
+    display: flex;
+    gap: 20px;
+    margin-top: 34px;
+}
+
+.contact-social-links a {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+}
+
+.contact-social-links svg {
+    width: 30px;
+    height: 30px;
+}
+
+.hours-card dl {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+}
+
+.hours-card dl div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
+}
+
+.hours-card dt,
+.hours-card dd {
+    color: #374151;
+    font-size: 20px;
+}
+
+.hours-card dt {
+    font-weight: 700;
+}
+
+.hours-card dd {
+    margin: 0;
+    text-align: right;
+}
+
+.faq-section {
+    padding: 76px 20px 80px;
+    background: #f7f8fa;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1130px;
+    margin: 0 auto;
+}
+
+.faq-card {
+    padding: 32px;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 12px 22px rgba(17, 24, 39, 0.13);
+}
+
+.faq-card h3 {
+    margin: 0 0 16px;
+    font-size: 24px;
+    line-height: 1.25;
+}
+
+.faq-card p {
+    margin: 0;
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.gallery {
+    padding-top: 74px;
+    padding-bottom: 80px;
+    background: var(--muted);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1880px;
+    margin: 0 auto;
+}
+
+.gallery-grid img {
+    height: 454px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.location {
+    padding-top: 78px;
+    padding-bottom: 80px;
+    text-align: center;
+    background: var(--white);
+    border-top: 4px solid var(--orange-dark);
+}
+
+.map-box {
+    width: min(1130px, calc(100vw - 40px));
+    height: 568px;
+    margin: 64px auto 0;
+    background: #eeeeee;
+    border-radius: 14px;
+    box-shadow: 0 16px 26px rgba(17, 24, 39, 0.12);
+    overflow: hidden;
+}
+
+.map-box iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.contact-cta {
+    padding: 76px 20px 82px;
+    color: var(--white);
+    text-align: center;
+    background: linear-gradient(125deg, #ff7a00 0%, #ff3a12 52%, #ed000b 100%);
+}
+
+.contact-cta h2 {
+    margin: 0 0 24px;
+    font-size: clamp(36px, 4vw, 48px);
+    line-height: 1.1;
+}
+
+.contact-cta p {
+    margin: 0;
+    font-size: 25px;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 230px;
+    min-height: 60px;
+    margin-top: 46px;
+    padding: 16px 32px;
+    color: var(--orange-dark);
+    background: var(--white);
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.site-footer {
+    padding: 62px 20px 14px;
+    color: #d1d5db;
+    background: #111827;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 70px;
+    max-width: 1880px;
+    margin: 0 auto;
+    padding-bottom: 46px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-footer h2 {
+    margin: 0 0 26px;
+    color: var(--white);
+    font-size: 24px;
+}
+
+.site-footer p,
+.footer-links a {
+    color: #d1d5db;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.footer-about p {
+    max-width: 390px;
+    margin: 0 0 24px;
+}
+
+.footer-line,
+.footer-contact p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-line svg,
+.footer-contact svg {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    color: #ff6a00;
+    stroke-width: 2.2;
+}
+
+.footer-links,
+.footer-contact {
+    display: grid;
+    gap: 18px;
+}
+
+.footer-contact p {
+    margin: 0;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.social-links a {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    color: #d1d5db;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+}
+
+.social-links svg {
+    width: 24px;
+    height: 24px;
+}
+
+.social-links i,
+.contact-social-links i {
+    display: none;
+}
+
+.social-links a::before,
+.contact-social-links a::before {
+    display: grid;
+    place-items: center;
+    color: currentColor;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.social-links a[aria-label="Facebook"]::before,
+.contact-social-links a[aria-label="Facebook"]::before {
+    content: "f";
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 28px;
+}
+
+.social-links a[aria-label="Instagram"]::before,
+.contact-social-links a[aria-label="Instagram"]::before {
+    content: "IG";
+    font-size: 17px;
+    letter-spacing: 0;
+}
+
+.social-links a[aria-label="Twitter"]::before,
+.contact-social-links a[aria-label="Twitter"]::before {
+    content: "X";
+    font-size: 22px;
+}
+
+.social-links a[aria-label="YouTube"]::before {
+    content: "YT";
+    font-size: 16px;
+    letter-spacing: 0;
+}
+
+.copyright {
+    margin: 40px 0 0;
+    text-align: center;
+    color: #d1d5db;
+    font-size: 17px;
+}
+
+@media (max-width: 1280px) {
+    .site-header {
+        padding-right: 24px;
+    }
+
+    .main-nav {
+        gap: 26px;
+        font-size: 18px;
+    }
+
+    .destination-grid,
+    .tour-grid,
+    .dish-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 1040px;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+        max-width: 960px;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        max-width: 860px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 1040px;
+    }
+
+    .footer-grid {
+        gap: 42px;
+    }
+}
+
+@media (max-width: 1050px) {
+    body {
+        padding-top: 150px;
+    }
+
+    main > section {
+        scroll-margin-top: 170px;
+    }
+
+    .site-header {
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        min-height: auto;
+    }
+
+    .main-nav {
+        grid-column: 1 / -1;
+        order: 3;
+        justify-content: flex-start;
+        gap: 22px;
+        overflow-x: auto;
+        padding: 2px 0 6px;
+        font-size: 17px;
+        scrollbar-width: none;
+        white-space: nowrap;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+        max-width: 720px;
+    }
+
+    .tour-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .dish-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .image-wrap {
+        height: 300px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 900px;
+    }
+
+    .restaurant-grid,
+    .tips-grid,
+    .operator-grid {
+        grid-template-columns: 1fr;
+        max-width: 760px;
+    }
+
+    .adventure-tips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 760px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 46px;
+    }
+}
+
+@media (max-width: 860px) {
+    .tour-grid,
+    .dish-grid {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+    }
+
+    .activity-grid,
+    .food-grid,
+    .experience-grid,
+    .faq-grid {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+    }
+
+    .experience-card {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-image {
+        min-height: 340px;
+    }
+}
+
+@media (max-width: 760px) {
+    body {
+        padding-top: 134px;
+    }
+
+    .site-header {
+        gap: 12px;
+        padding: 12px 16px 10px;
+    }
+
+    main > section {
+        scroll-margin-top: 150px;
+    }
+
+    .brand-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+    }
+
+    .brand-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .brand strong {
+        font-size: 20px;
+    }
+
+    .brand small,
+    .language-button {
+        font-size: 14px;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .header-actions svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .main-nav {
+        gap: 20px;
+        font-size: 16px;
+    }
+
+    .hero {
+        min-height: 560px;
+        padding: 56px 16px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        margin-bottom: 18px;
+        font-size: 42px;
+        line-height: 1.05;
+    }
+
+    .hero p {
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    .hero-actions {
+        gap: 14px;
+        margin-top: 30px;
+    }
+
+    .hero-actions,
+    .food-grid,
+    .activity-grid,
+    .help-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .help-actions {
+        display: grid;
+    }
+
+    .button {
+        min-height: 54px;
+        min-width: 0;
+        padding: 14px 18px;
+        font-size: 18px;
+        width: 100%;
+    }
+
+    .section,
+    .gastronomy,
+    .activities,
+    .gallery,
+    .location,
+    .contact-cta,
+    .food-page-section,
+    .restaurant-section,
+    .food-tips,
+    .food-tour-section,
+    .activity-page-section,
+    .operator-section,
+    .adventure-tips,
+    .package-section,
+    .contact-page-section,
+    .faq-section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .section,
+    .gastronomy,
+    .activities,
+    .gallery,
+    .location,
+    .contact-cta,
+    .food-page-section,
+    .restaurant-section,
+    .food-tips,
+    .food-tour-section,
+    .activity-page-section,
+    .operator-section,
+    .adventure-tips,
+    .package-section,
+    .contact-page-section,
+    .faq-section,
+    .destinations-page,
+    .help-cta {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    .section-heading {
+        margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+    .section-heading p {
+        margin-top: 16px;
+        font-size: 18px;
+        line-height: 1.45;
+    }
+
+    .destination-grid,
+    .tour-grid,
+    .dish-grid,
+    .experience-grid,
+    .contact-layout,
+    .faq-grid,
+    .gallery-grid,
+    .restaurant-grid,
+    .tips-grid,
+    .operator-grid,
+    .adventure-tips-grid,
+    .footer-grid {
+        gap: 22px;
+    }
+
+    .image-wrap,
+    .tour-image {
+        height: 240px;
+    }
+
+    .rating {
+        top: 14px;
+        right: 14px;
+        min-height: 36px;
+        padding: 6px 12px;
+        font-size: 16px;
+    }
+
+    .rating svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .card-body {
+        padding: 24px;
+    }
+
+    .card-body p {
+        font-size: 18px;
+        line-height: 1.45;
+    }
+
+    .card-body h3,
+    .tour-body h2,
+    .dish-body h2,
+    .experience-body h2,
+    .activity-card h3,
+    .food-overlay h3 {
+        font-size: 26px;
+    }
+
+    .food-card,
+    .food-card img {
+        min-height: 300px;
+    }
+
+    .activity-card {
+        min-height: auto;
+        padding: 30px 24px;
+    }
+
+    .activity-card p {
+        font-size: 18px;
+    }
+
+    .activity-card > svg {
+        width: 46px;
+        height: 46px;
+    }
+
+    .page-hero {
+        min-height: 300px;
+        padding: 54px 16px;
+    }
+
+    .page-hero h1 {
+        margin-bottom: 18px;
+        font-size: 38px;
+    }
+
+    .page-hero p {
+        font-size: 19px;
+        line-height: 1.45;
+    }
+
+    .tour-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dish-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dish-image {
+        height: 235px;
+    }
+
+    .tour-body {
+        padding: 26px;
+    }
+
+    .tour-body > p,
+    .dish-body > p,
+    .experience-body > p,
+    .help-cta p,
+    .food-tour-card p,
+    .package-card p {
+        font-size: 19px;
+    }
+
+    .tour-badge {
+        top: 14px;
+        left: 14px;
+        max-width: calc(100% - 118px);
+        font-size: 15px;
+    }
+
+    .dish-body {
+        padding: 26px;
+    }
+
+    .dish-image span {
+        top: 14px;
+        left: 14px;
+        font-size: 15px;
+    }
+
+    .dish-meta span,
+    .tour-meta span,
+    .experience-meta span {
+        align-items: flex-start;
+        font-size: 16px;
+    }
+
+    .restaurant-card {
+        align-items: flex-start;
+        padding: 26px;
+    }
+
+    .restaurant-card h3 {
+        font-size: 24px;
+    }
+
+    .experience-image {
+        min-height: 280px;
+    }
+
+    .experience-image > span {
+        width: 52px;
+        height: 52px;
+    }
+
+    .experience-image svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .experience-body {
+        padding: 26px;
+    }
+
+    .level-badge {
+        font-size: 14px;
+    }
+
+    .operator-card {
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .operator-card > span {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .operator-card h3 {
+        font-size: 24px;
+    }
+
+    .adventure-tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .adventure-tip-card {
+        min-height: auto;
+        padding: 28px;
+    }
+
+    .tip-card {
+        min-height: auto;
+        padding: 28px;
+    }
+
+    .tip-card p {
+        font-size: 18px;
+    }
+
+    .food-tour-card {
+        padding: 42px 24px;
+    }
+
+    .package-card {
+        padding: 42px 24px;
+    }
+
+    .package-actions {
+        display: grid;
+        gap: 14px;
+    }
+
+    .gallery-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid img {
+        height: 260px;
+    }
+
+    .map-box {
+        width: 100%;
+        height: 340px;
+        margin-top: 44px;
+    }
+
+    .contact-cta p {
+        font-size: 20px;
+        line-height: 1.45;
+    }
+
+    .footer-grid {
+        gap: 36px;
+    }
+
+    .site-footer {
+        padding-top: 46px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding-top: 128px;
+    }
+
+    .site-header {
+        padding: 10px 12px 8px;
+    }
+
+    .brand {
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .brand strong {
+        font-size: 18px;
+    }
+
+    .brand small {
+        margin-top: 3px;
+        font-size: 13px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .language-button span {
+        display: none;
+    }
+
+    .main-nav {
+        gap: 16px;
+        font-size: 15px;
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p,
+    .contact-cta p,
+    .page-hero p {
+        font-size: 18px;
+    }
+
+    .section-heading h2,
+    .contact-cta h2,
+    .help-cta h2,
+    .food-tour-card h2 {
+        font-size: 29px;
+    }
+
+    .section-icon,
+    .hero-round-icon {
+        width: 58px;
+        height: 58px;
+    }
+
+    .section-icon svg,
+    .hero-round-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .image-wrap,
+    .tour-image,
+    .dish-image {
+        height: 220px;
+    }
+
+    .card-body,
+    .tour-body,
+    .dish-body,
+    .experience-body,
+    .restaurant-card,
+    .operator-card,
+    .food-tour-card,
+    .package-card,
+    .contact-form,
+    .contact-info-card,
+    .contact-social-card,
+    .hours-card,
+    .faq-card {
+        padding: 22px;
+    }
+
+    .contact-form h2,
+    .contact-info-card h2,
+    .contact-social-card h2,
+    .hours-card h2 {
+        margin-bottom: 24px;
+        font-size: 28px;
+    }
+
+    .contact-form label,
+    .faq-card p {
+        font-size: 16px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        margin-bottom: 24px;
+        padding: 15px 16px;
+        font-size: 17px;
+    }
+
+    .reviews-panel {
+        padding: 22px;
+    }
+
+    .reviews-panel h3 {
+        font-size: 22px;
+    }
+
+    .review-card {
+        padding: 18px;
+    }
+
+    .contact-form input {
+        min-height: 56px;
+    }
+
+    .contact-form textarea {
+        min-height: 170px;
+    }
+
+    .contact-info-item {
+        gap: 16px;
+    }
+
+    .contact-info-item > span,
+    .contact-social-links a {
+        width: 50px;
+        height: 50px;
+    }
+
+    .contact-info-item svg,
+    .contact-social-links svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .contact-info-item h3,
+    .faq-card h3 {
+        font-size: 22px;
+    }
+
+    .contact-info-item p,
+    .contact-social-card p,
+    .hours-card dt,
+    .hours-card dd {
+        font-size: 17px;
+    }
+
+    .hours-card dl div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .hours-card dd {
+        text-align: left;
+    }
+
+    .tour-badge,
+    .dish-image span {
+        max-width: calc(100% - 98px);
+        min-height: 34px;
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .map-button,
+    .cta-button {
+        min-height: 52px;
+        padding: 13px 16px;
+        font-size: 17px;
+    }
+
+    .experience-image {
+        min-height: 240px;
+    }
+
+    .experience-image > span {
+        top: 14px;
+        left: 14px;
+        width: 46px;
+        height: 46px;
+    }
+
+    .experience-image svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .include-block span {
+        font-size: 14px;
+    }
+
+    .food-overlay {
+        left: 22px;
+        right: 22px;
+        bottom: 26px;
+    }
+
+    .restaurant-card > span {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .social-links {
+        flex-wrap: wrap;
+    }
+
+    .social-links a {
+        width: 46px;
+        height: 46px;
+    }
+}
