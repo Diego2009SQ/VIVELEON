@@ -2614,3 +2614,87 @@ main > section {
 }
 
 
+
+/* Configuramos el enlace para que sea el contenedor rígido del carrusel */
+.destination-grid a {
+    display: block;
+    flex: 0 0 450px; /* Esto bloquea el ancho de cada destino */
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease;
+}
+
+/* La tarjeta ahora simplemente llena el 100% de su enlace */
+.destination-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* Forzamos que todas las imágenes tengan la misma altura */
+.image-wrap {
+    height: 300px; /* Ajusta este valor según prefieras */
+    width: 100%;
+    overflow: hidden;
+}
+
+.image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Esto evita que la imagen se estire feo */
+}
+
+/* Efecto hover aplicado al enlace para que levante toda la tarjeta */
+.destination-grid a:hover {
+    transform: translateY(-10px);
+}
+
+
+
+/* Bloqueamos el tamaño de cada espacio de comida en el carrusel */
+.food-grid a {
+    display: block;
+    flex: 0 0 500px; /* Ancho fijo para cada platillo */
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease;
+}
+
+/* La tarjeta ocupa el total del enlace */
+.food-card {
+    width: 100%;
+    height: 405px; /* Altura uniforme para todas las tarjetas */
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--primary-dark);
+}
+
+/* Forzamos que todas las fotos de comida llenen su espacio equitativamente */
+.food-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Evita deformaciones en el vigorón o la sopa */
+    transition: transform 0.5s ease;
+}
+
+/* Animación de zoom al pasar el mouse */
+.food-grid a:hover img {
+    transform: scale(1.1);
+}
+
+/* Keyframes para 6 comidas (5 pasos de 500px + gap de 30px = 530px) */
+@keyframes scrollFood {
+    0%, 12% { transform: translateX(0); }
+    16%, 28% { transform: translateX(calc(-530px * 1)); }
+    32%, 44% { transform: translateX(calc(-530px * 2)); }
+    48%, 60% { transform: translateX(calc(-530px * 3)); }
+    64%, 76% { transform: translateX(calc(-530px * 4)); }
+    80%, 92% { transform: translateX(calc(-530px * 5)); }
+    100% { transform: translateX(0); }
+}
