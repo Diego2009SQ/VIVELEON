@@ -191,12 +191,35 @@ main > section {
 }
 
 .main-nav a {
-    transition: color 180ms ease;
+    position: relative;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -8px;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 220ms ease;
 }
 
 .main-nav a:hover,
 .main-nav .active {
     color: var(--orange);
+}
+
+.main-nav a:hover {
+    transform: translateY(-2px);
+}
+
+.main-nav a:hover::after,
+.main-nav .active::after {
+    transform: scaleX(1);
 }
 
 .header-actions {
@@ -217,6 +240,22 @@ main > section {
     background: transparent;
     cursor: pointer;
     font-size: 18px;
+    transition: color 220ms ease, transform 220ms ease;
+}
+
+.language-button:hover,
+.language-button:focus-visible {
+    color: var(--orange);
+    transform: translateY(-2px);
+}
+
+.language-button svg {
+    transition: transform 260ms ease;
+}
+
+.language-button:hover svg,
+.language-button:focus-visible svg {
+    transform: rotate(18deg) scale(1.05);
 }
 
 .header-actions svg {
@@ -226,7 +265,9 @@ main > section {
 }
 
 .hero {
+    --hero-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Street%20in%20Le%C3%B3n%2C%20Nicaragua%206.jpg?width=1920");
     position: relative;
+    isolation: isolate;
     min-height: 755px;
     display: flex;
     align-items: center;
@@ -234,11 +275,26 @@ main > section {
     overflow: hidden;
     color: var(--white);
     background:
-        linear-gradient(90deg, rgba(0, 31, 51, 0.86) 0%, rgba(0, 43, 71, 0.6) 42%, rgba(0, 0, 0, 0.1) 100%),
-        url("https://commons.wikimedia.org/wiki/Special:FilePath/Street%20in%20Le%C3%B3n%2C%20Nicaragua%206.jpg?width=1920") center / cover;
+        linear-gradient(90deg, rgba(74, 35, 8, 0.9) 0%, rgba(199, 83, 0, 0.66) 43%, rgba(255, 106, 0, 0.2) 68%, rgba(0, 0, 0, 0.34) 100%),
+        linear-gradient(180deg, rgba(15, 20, 22, 0.18), rgba(15, 20, 22, 0.42)),
+        var(--hero-image) var(--hero-position, center) / cover;
+}
+
+.hero::after,
+.page-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 26%),
+        linear-gradient(0deg, rgba(15, 20, 22, 0.28), transparent 42%);
 }
 
 .hero-content {
+    position: relative;
+    z-index: 1;
     max-width: 700px;
 }
 
@@ -247,6 +303,7 @@ main > section {
     font-size: clamp(52px, 6vw, 76px);
     line-height: 1;
     letter-spacing: 0;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
 }
 
 .hero p {
@@ -254,6 +311,7 @@ main > section {
     margin: 0;
     font-size: clamp(24px, 3vw, 31px);
     line-height: 1.35;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.26);
 }
 
 .hero-actions {
@@ -264,6 +322,9 @@ main > section {
 }
 
 .button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -274,6 +335,53 @@ main > section {
     font-size: 20px;
     font-weight: 700;
     text-align: center;
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        background-color 220ms ease,
+        color 220ms ease,
+        border-color 220ms ease;
+}
+
+.button::after,
+.map-button::after,
+.cta-button::after,
+.contact-form button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.26) 45%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 520ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(15, 20, 22, 0.18);
+}
+
+.button:hover::after,
+.button:focus-visible::after,
+.map-button:hover::after,
+.map-button:focus-visible::after,
+.cta-button:hover::after,
+.cta-button:focus-visible::after,
+.contact-form button:hover::after,
+.contact-form button:focus-visible::after {
+    transform: translateX(120%);
+}
+
+.button:active,
+.map-button:active,
+.cta-button:active,
+.contact-form button:active,
+.language-button:active,
+.social-links a:active,
+.contact-social-links a:active {
+    transform: translateY(0) scale(0.98);
 }
 
 .button-primary {
@@ -281,9 +389,19 @@ main > section {
     background: #ff6a00;
 }
 
+.button-primary:hover,
+.button-primary:focus-visible {
+    background: var(--orange-700);
+}
+
 .button-muted {
     background: rgba(255, 255, 255, 0.22);
     backdrop-filter: blur(10px);
+}
+
+.button-muted:hover,
+.button-muted:focus-visible {
+    background: rgba(255, 255, 255, 0.32);
 }
 
 .button-light {
@@ -291,21 +409,61 @@ main > section {
     background: #f0f1f4;
 }
 
+.button-light:hover,
+.button-light:focus-visible {
+    color: var(--orange-dark);
+    background: var(--white);
+}
+
 .button-outline {
     border: 2px solid #d8dee8;
     background: var(--white);
 }
 
+.button-outline:hover,
+.button-outline:focus-visible {
+    border-color: rgba(199, 83, 0, 0.5);
+}
+
 .page-hero {
-    min-height: 354px;
+    --hero-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Street%20in%20Le%C3%B3n%2C%20Nicaragua%206.jpg?width=1920");
+    position: relative;
+    isolation: isolate;
+    min-height: 410px;
     display: flex;
     align-items: center;
     padding: 70px 20px;
+    overflow: hidden;
     color: var(--white);
-    background: linear-gradient(125deg, #c0640e 0%, #eb6f0b 48%, #b84900 100%);
+    background:
+        linear-gradient(105deg, rgba(74, 35, 8, 0.9) 0%, rgba(199, 83, 0, 0.72) 45%, rgba(235, 111, 11, 0.3) 68%, rgba(15, 20, 22, 0.5) 100%),
+        linear-gradient(180deg, rgba(15, 20, 22, 0.1), rgba(15, 20, 22, 0.48)),
+        var(--hero-image) var(--hero-position, center) / cover;
+}
+
+.destinations-hero {
+    --hero-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Cathedral%20from%20Roof%20-%20Leon%20-%20Nicaragua%20(31548746806).jpg?width=1920");
+    --hero-position: center 38%;
+}
+
+.food-page-hero {
+    --hero-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/VIGORON.JPG?width=1920");
+    --hero-position: center 52%;
+}
+
+.activities-page-hero {
+    --hero-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Cerro%20Negro%20volcano%20in%20Nicaragua%2001.jpg?width=1920");
+    --hero-position: center 58%;
+}
+
+.contact-page-hero {
+    --hero-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Street%20in%20Le%C3%B3n%2C%20Nicaragua%206.jpg?width=1920");
+    --hero-position: center 46%;
 }
 
 .page-hero > div {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 1880px;
     margin: 0 auto;
@@ -316,6 +474,7 @@ main > section {
     font-size: clamp(46px, 5vw, 60px);
     line-height: 1.1;
     letter-spacing: 0;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
 }
 
 .page-hero p {
@@ -323,6 +482,7 @@ main > section {
     margin: 0;
     font-size: clamp(22px, 2.4vw, 28px);
     line-height: 1.35;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.26);
 }
 
 .hero-round-icon {
@@ -332,8 +492,11 @@ main > section {
     height: 70px;
     margin-bottom: 30px;
     color: var(--white);
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 50%;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 14px 28px rgba(74, 35, 8, 0.2);
 }
 
 .hero-round-icon svg {
@@ -412,6 +575,7 @@ main > section {
     border-radius: 999px;
     font-size: 20px;
     font-weight: 700;
+    transition: transform 260ms ease;
 }
 
 .rating svg {
@@ -441,9 +605,25 @@ main > section {
 .section-link,
 .food-overlay a,
 .activity-card a {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
     color: var(--orange-dark);
     font-size: 20px;
     font-weight: 700;
+    transition: color 220ms ease, transform 220ms ease;
+}
+
+.card-body a:hover,
+.card-body a:focus-visible,
+.section-link:hover,
+.section-link:focus-visible,
+.food-overlay a:hover,
+.food-overlay a:focus-visible,
+.activity-card a:hover,
+.activity-card a:focus-visible {
+    color: var(--orange-500);
+    transform: translateX(4px);
 }
 
 .section-link {
@@ -589,12 +769,38 @@ main > section {
 }
 
 .tour-card {
+    position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     background: var(--white);
     border-radius: 14px;
     box-shadow: var(--shadow);
+    transition:
+        transform 260ms ease,
+        box-shadow 260ms ease;
+}
+
+.tour-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border: 1px solid rgba(199, 83, 0, 0);
+    border-radius: inherit;
+    transition: border-color 260ms ease;
+}
+
+.tour-card:hover,
+.tour-card:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 42px rgba(15, 20, 22, 0.14);
+}
+
+.tour-card:hover::before,
+.tour-card:focus-within::before {
+    border-color: rgba(199, 83, 0, 0.28);
 }
 
 .tour-image {
@@ -606,6 +812,13 @@ main > section {
 .tour-image img {
     height: 100%;
     object-fit: cover;
+    transition: transform 520ms ease, filter 520ms ease;
+}
+
+.tour-card:hover .tour-image img,
+.tour-card:focus-within .tour-image img {
+    transform: scale(1.06);
+    filter: saturate(1.08) contrast(1.03);
 }
 
 .tour-badge {
@@ -622,6 +835,18 @@ main > section {
     border-radius: 999px;
     font-size: 18px;
     font-weight: 700;
+    transition: transform 260ms ease, background-color 260ms ease;
+}
+
+.tour-card:hover .tour-badge,
+.tour-card:focus-within .tour-badge {
+    transform: translateY(-2px);
+    background: var(--orange-700);
+}
+
+.tour-card:hover .rating,
+.tour-card:focus-within .rating {
+    transform: translateY(-2px);
 }
 
 .tour-body {
@@ -669,6 +894,9 @@ main > section {
 }
 
 .map-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -681,11 +909,55 @@ main > section {
     border-radius: 10px;
     font-size: 20px;
     font-weight: 700;
+    transition:
+        transform 220ms ease,
+        background-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.map-button:hover,
+.map-button:focus-visible {
+    transform: translateY(-2px);
+    background: var(--orange-700);
+    box-shadow: 0 10px 20px rgba(139, 59, 15, 0.2);
 }
 
 .map-button svg {
     width: 22px;
     height: 22px;
+    transition: transform 220ms ease;
+}
+
+.map-button:hover svg,
+.map-button:focus-visible svg {
+    transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tour-card,
+    .tour-card::before,
+    .tour-image img,
+    .tour-badge,
+    .rating,
+    .map-button,
+    .map-button svg {
+        transition: none;
+    }
+
+    .tour-card:hover,
+    .tour-card:focus-within,
+    .tour-card:hover .tour-image img,
+    .tour-card:focus-within .tour-image img,
+    .tour-card:hover .tour-badge,
+    .tour-card:focus-within .tour-badge,
+    .tour-card:hover .rating,
+    .tour-card:focus-within .rating,
+    .map-button:hover,
+    .map-button:focus-visible,
+    .map-button:hover svg,
+    .map-button:focus-visible svg {
+        transform: none;
+    }
 }
 
 .help-cta {
@@ -729,12 +1001,38 @@ main > section {
 }
 
 .dish-card {
+    position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     background: var(--white);
     border-radius: 14px;
     box-shadow: var(--shadow);
+    transition:
+        transform 260ms ease,
+        box-shadow 260ms ease;
+}
+
+.dish-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border: 1px solid rgba(199, 83, 0, 0);
+    border-radius: inherit;
+    transition: border-color 260ms ease;
+}
+
+.dish-card:hover,
+.dish-card:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 42px rgba(15, 20, 22, 0.14);
+}
+
+.dish-card:hover::before,
+.dish-card:focus-within::before {
+    border-color: rgba(199, 83, 0, 0.28);
 }
 
 .dish-image {
@@ -746,6 +1044,13 @@ main > section {
 .dish-image img {
     height: 100%;
     object-fit: cover;
+    transition: transform 520ms ease, filter 520ms ease;
+}
+
+.dish-card:hover .dish-image img,
+.dish-card:focus-within .dish-image img {
+    transform: scale(1.06);
+    filter: saturate(1.08) contrast(1.03);
 }
 
 .dish-image span {
@@ -762,6 +1067,31 @@ main > section {
     border-radius: 999px;
     font-size: 18px;
     font-weight: 700;
+    transition: transform 260ms ease, background-color 260ms ease;
+}
+
+.dish-card:hover .dish-image span,
+.dish-card:focus-within .dish-image span {
+    transform: translateY(-2px);
+    background: var(--orange-700);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dish-card,
+    .dish-card::before,
+    .dish-image img,
+    .dish-image span {
+        transition: none;
+    }
+
+    .dish-card:hover,
+    .dish-card:focus-within,
+    .dish-card:hover .dish-image img,
+    .dish-card:focus-within .dish-image img,
+    .dish-card:hover .dish-image span,
+    .dish-card:focus-within .dish-image span {
+        transform: none;
+    }
 }
 
 .dish-body {
@@ -959,12 +1289,38 @@ main > section {
 }
 
 .experience-card {
+    position: relative;
     overflow: hidden;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     background: var(--white);
     border-radius: 14px;
     box-shadow: var(--shadow);
+    transition:
+        transform 260ms ease,
+        box-shadow 260ms ease;
+}
+
+.experience-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border: 1px solid rgba(199, 83, 0, 0);
+    border-radius: inherit;
+    transition: border-color 260ms ease;
+}
+
+.experience-card:hover,
+.experience-card:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 42px rgba(15, 20, 22, 0.14);
+}
+
+.experience-card:hover::before,
+.experience-card:focus-within::before {
+    border-color: rgba(199, 83, 0, 0.28);
 }
 
 .experience-image {
@@ -976,6 +1332,13 @@ main > section {
 .experience-image img {
     height: 100%;
     object-fit: cover;
+    transition: transform 520ms ease, filter 520ms ease;
+}
+
+.experience-card:hover .experience-image img,
+.experience-card:focus-within .experience-image img {
+    transform: scale(1.06);
+    filter: saturate(1.08) contrast(1.03);
 }
 
 .experience-image > span {
@@ -989,6 +1352,13 @@ main > section {
     color: var(--white);
     background: #ff6500;
     border-radius: 50%;
+    transition: transform 260ms ease, background-color 260ms ease;
+}
+
+.experience-card:hover .experience-image > span,
+.experience-card:focus-within .experience-image > span {
+    transform: translateY(-2px);
+    background: var(--orange-700);
 }
 
 .experience-image svg {
@@ -1069,6 +1439,35 @@ main > section {
     border-radius: 999px;
     font-size: 16px;
     font-weight: 700;
+    transition: transform 260ms ease, background-color 260ms ease, color 260ms ease;
+}
+
+.experience-card:hover .level-badge,
+.experience-card:focus-within .level-badge {
+    transform: translateY(-2px);
+    color: var(--white);
+    background: var(--orange-700);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .experience-card,
+    .experience-card::before,
+    .experience-image img,
+    .experience-image > span,
+    .level-badge {
+        transition: none;
+    }
+
+    .experience-card:hover,
+    .experience-card:focus-within,
+    .experience-card:hover .experience-image img,
+    .experience-card:focus-within .experience-image img,
+    .experience-card:hover .experience-image > span,
+    .experience-card:focus-within .experience-image > span,
+    .experience-card:hover .level-badge,
+    .experience-card:focus-within .level-badge {
+        transform: none;
+    }
 }
 
 .include-block {
@@ -1302,6 +1701,9 @@ main > section {
 }
 
 .contact-form button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1316,11 +1718,28 @@ main > section {
     font-size: 20px;
     font-weight: 700;
     cursor: pointer;
+    transition:
+        transform 220ms ease,
+        background-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.contact-form button:hover,
+.contact-form button:focus-visible {
+    transform: translateY(-2px);
+    background: var(--orange-700);
+    box-shadow: 0 10px 20px rgba(139, 59, 15, 0.2);
 }
 
 .contact-form button svg {
     width: 24px;
     height: 24px;
+    transition: transform 220ms ease;
+}
+
+.contact-form button:hover svg,
+.contact-form button:focus-visible svg {
+    transform: translateX(3px);
 }
 
 .reviews-panel {
@@ -1464,11 +1883,28 @@ main > section {
     color: var(--white);
     background: rgba(255, 255, 255, 0.18);
     border-radius: 50%;
+    transition:
+        transform 220ms ease,
+        background-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.contact-social-links a:hover,
+.contact-social-links a:focus-visible {
+    transform: translateY(-3px) scale(1.04);
+    background: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 12px 22px rgba(74, 35, 8, 0.18);
 }
 
 .contact-social-links svg {
     width: 30px;
     height: 30px;
+    transition: transform 220ms ease;
+}
+
+.contact-social-links a:hover svg,
+.contact-social-links a:focus-visible svg {
+    transform: scale(1.08);
 }
 
 .hours-card dl {
@@ -1596,6 +2032,9 @@ main > section {
 }
 
 .cta-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1609,6 +2048,19 @@ main > section {
     border-radius: 10px;
     font-size: 20px;
     font-weight: 700;
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        background-color 220ms ease,
+        color 220ms ease;
+}
+
+.cta-button:hover,
+.cta-button:focus-visible {
+    transform: translateY(-3px);
+    color: var(--white);
+    background: var(--orange-700);
+    box-shadow: 0 14px 28px rgba(74, 35, 8, 0.22);
 }
 
 .site-footer {
@@ -1667,6 +2119,17 @@ main > section {
     gap: 18px;
 }
 
+.footer-links a {
+    width: fit-content;
+    transition: color 220ms ease, transform 220ms ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: #ff8a2a;
+    transform: translateX(4px);
+}
+
 .footer-contact p {
     margin: 0;
 }
@@ -1685,11 +2148,123 @@ main > section {
     color: #d1d5db;
     background: rgba(255, 255, 255, 0.06);
     border-radius: 50%;
+    transition:
+        color 220ms ease,
+        transform 220ms ease,
+        background-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+    color: var(--white);
+    transform: translateY(-3px) scale(1.04);
+    background: rgba(255, 106, 0, 0.28);
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.24);
 }
 
 .social-links svg {
     width: 24px;
     height: 24px;
+    transition: transform 220ms ease;
+}
+
+.social-links a:hover svg,
+.social-links a:focus-visible svg {
+    transform: scale(1.08);
+}
+
+.button:active,
+.map-button:active,
+.cta-button:active,
+.contact-form button:active,
+.language-button:active,
+.social-links a:active,
+.contact-social-links a:active {
+    transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-nav a,
+    .main-nav a::after,
+    .language-button,
+    .language-button svg,
+    .button,
+    .button::after,
+    .map-button,
+    .map-button::after,
+    .map-button svg,
+    .cta-button,
+    .cta-button::after,
+    .contact-form button,
+    .contact-form button::after,
+    .contact-form button svg,
+    .card-body a,
+    .section-link,
+    .food-overlay a,
+    .activity-card a,
+    .footer-links a,
+    .social-links a,
+    .social-links svg,
+    .contact-social-links a,
+    .contact-social-links svg {
+        transition: none;
+    }
+
+    .main-nav a:hover,
+    .language-button:hover,
+    .language-button:focus-visible,
+    .language-button:hover svg,
+    .language-button:focus-visible svg,
+    .button:hover,
+    .button:focus-visible,
+    .button:active,
+    .map-button:hover,
+    .map-button:focus-visible,
+    .map-button:active,
+    .map-button:hover svg,
+    .map-button:focus-visible svg,
+    .cta-button:hover,
+    .cta-button:focus-visible,
+    .cta-button:active,
+    .contact-form button:hover,
+    .contact-form button:focus-visible,
+    .contact-form button:active,
+    .contact-form button:hover svg,
+    .contact-form button:focus-visible svg,
+    .card-body a:hover,
+    .card-body a:focus-visible,
+    .section-link:hover,
+    .section-link:focus-visible,
+    .food-overlay a:hover,
+    .food-overlay a:focus-visible,
+    .activity-card a:hover,
+    .activity-card a:focus-visible,
+    .footer-links a:hover,
+    .footer-links a:focus-visible,
+    .social-links a:hover,
+    .social-links a:focus-visible,
+    .social-links a:active,
+    .social-links a:hover svg,
+    .social-links a:focus-visible svg,
+    .contact-social-links a:hover,
+    .contact-social-links a:focus-visible,
+    .contact-social-links a:active,
+    .contact-social-links a:hover svg,
+    .contact-social-links a:focus-visible svg {
+        transform: none;
+    }
+
+    .button:hover::after,
+    .button:focus-visible::after,
+    .map-button:hover::after,
+    .map-button:focus-visible::after,
+    .cta-button:hover::after,
+    .cta-button:focus-visible::after,
+    .contact-form button:hover::after,
+    .contact-form button:focus-visible::after {
+        transform: translateX(-120%);
+    }
 }
 
 .social-links i,
