@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itinerarios | Vive León</title>
+    <meta name="description" content="Planifica tu visita a León con itinerarios turísticos de un día, fin de semana, aventura, cultura, gastronomía y naturaleza.">
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="../index.html#inicio" aria-label="Inicio Vive León">
+            <span class="brand-icon">
+                <i data-lucide="map-pin"></i>
+            </span>
+            <span>
+                <strong>Vive León</strong>
+                <small>Nicaragua</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a href="../index.html#inicio">Inicio</a>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle active" type="button" aria-expanded="false" aria-haspopup="true">
+                    Destinos <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="destinos.html">Destinos turísticos</a>
+                    <a href="historia.html">Historia y cultura</a>
+                    <a class="active" href="itinerarios.html">Itinerarios</a>
+                </div>
+            </div>
+            <a href="gastronomia.html">Gastronomía</a>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                    Actividades <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="actividades.html">Actividades</a>
+                    <a href="galeria.html">Galería</a>
+                    <a href="eventos.html">Eventos</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                    Contacto <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="contacto.html">Contacto</a>
+                    <a href="como-llegar.html">Cómo llegar</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="header-actions" aria-label="Acciones rápidas">
+            <button class="language-button" type="button" aria-label="Cambiar idioma">
+                <i data-lucide="globe-2"></i>
+                <span>ES</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero itinerary-page-hero">
+            <div>
+                <span class="hero-round-icon"><i data-lucide="route"></i></span>
+                <h1>Itinerarios para Descubrir León</h1>
+                <p>Rutas listas para combinar historia, volcanes, comida típica, playa y cultura según tu tiempo y estilo de viaje.</p>
+            </div>
+        </section>
+
+        <section class="itinerary-page-section">
+            <div class="section-heading">
+                <h2>Elige tu Ruta Ideal</h2>
+                <p>Planes pensados para recorrer León sin prisa, con paradas claras y experiencias memorables</p>
+            </div>
+
+            <div class="itinerary-grid">
+                <article class="itinerary-card itinerary-card-featured">
+                    <div class="itinerary-image">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Street%20in%20Le%C3%B3n%2C%20Nicaragua%206.jpg?width=1200" alt="Calle colonial colorida en León durante un recorrido turístico" loading="lazy">
+                        <span><i data-lucide="clock"></i> 1 día</span>
+                    </div>
+                    <div class="itinerary-body">
+                        <div class="itinerary-labels">
+                            <span>Cultural</span>
+                            <span>Ligero</span>
+                        </div>
+                        <h2>León en 1 Día</h2>
+                        <p>Una ruta compacta para conocer los puntos esenciales del centro histórico, probar comida típica y cerrar con una vista memorable.</p>
+                        <ol class="itinerary-stops">
+                            <li>Parque Central y Catedral de León</li>
+                            <li>Techos de la Catedral</li>
+                            <li>Almuerzo típico en el centro</li>
+                            <li>Museo o paseo colonial al atardecer</li>
+                        </ol>
+                        <a class="map-button" href="destinos.html"><i data-lucide="send"></i> Ver destinos</a>
+                    </div>
+                </article>
+
+                <article class="itinerary-card">
+                    <div class="itinerary-image">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Cathedral%20from%20Roof%20-%20Leon%20-%20Nicaragua%20(31548746806).jpg?width=1200" alt="Vista de la Catedral de León desde su techo" loading="lazy">
+                        <span><i data-lucide="calendar-days"></i> 2 días</span>
+                    </div>
+                    <div class="itinerary-body">
+                        <div class="itinerary-labels">
+                            <span>Colonial</span>
+                            <span>Parejas</span>
+                        </div>
+                        <h2>Fin de Semana Colonial</h2>
+                        <p>Perfecto para caminar, fotografiar fachadas, visitar iglesias, probar sabores locales y dedicar una mañana a León Viejo.</p>
+                        <ol class="itinerary-stops">
+                            <li>Centro histórico y Catedral</li>
+                            <li>Museos y cafés locales</li>
+                            <li>Ruinas de León Viejo</li>
+                            <li>Cena tradicional</li>
+                        </ol>
+                        <a class="map-button" href="historia.html"><i data-lucide="send"></i> Ver historia</a>
+                    </div>
+                </article>
+
+                <article class="itinerary-card">
+                    <div class="itinerary-image">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cerro%20Negro%20volcano%20in%20Nicaragua%2001.jpg?width=1200" alt="Volcán Cerro Negro en Nicaragua" loading="lazy">
+                        <span><i data-lucide="flame"></i> Medio día</span>
+                    </div>
+                    <div class="itinerary-body">
+                        <div class="itinerary-labels">
+                            <span>Aventura</span>
+                            <span>Activo</span>
+                        </div>
+                        <h2>Ruta de Aventura</h2>
+                        <p>Diseñada para quienes quieren sentir la energía volcánica de León con sandboarding, caminatas y paisajes abiertos.</p>
+                        <ol class="itinerary-stops">
+                            <li>Salida temprano hacia Cerro Negro</li>
+                            <li>Caminata al cráter</li>
+                            <li>Sandboarding</li>
+                            <li>Regreso y comida local</li>
+                        </ol>
+                        <a class="map-button" href="actividades.html#sandboarding"><i data-lucide="send"></i> Ver actividad</a>
+                    </div>
+                </article>
+
+                <article class="itinerary-card">
+                    <div class="itinerary-image">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/VIGORON.JPG?width=1200" alt="Vigorón nicaragüense servido en plato tradicional" loading="lazy">
+                        <span><i data-lucide="utensils"></i> 3-4 horas</span>
+                    </div>
+                    <div class="itinerary-body">
+                        <div class="itinerary-labels">
+                            <span>Sabores</span>
+                            <span>Familias</span>
+                        </div>
+                        <h2>Ruta Gastronómica</h2>
+                        <p>Una tarde para saborear mercados, fritangas, bocadillos tradicionales y platos que explican la cocina leonesa desde la mesa.</p>
+                        <ol class="itinerary-stops">
+                            <li>Mercado Central</li>
+                            <li>Vigorón y quesillo</li>
+                            <li>Café o refresco local</li>
+                            <li>Cena de comida típica</li>
+                        </ol>
+                        <a class="map-button" href="gastronomia.html"><i data-lucide="send"></i> Ver gastronomía</a>
+                    </div>
+                </article>
+
+                <article class="itinerary-card">
+                    <div class="itinerary-image">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ruinas%20leon%20viejo08.jpg?width=1200" alt="Ruinas de León Viejo como parada cultural" loading="lazy">
+                        <span><i data-lucide="landmark"></i> 1 día</span>
+                    </div>
+                    <div class="itinerary-body">
+                        <div class="itinerary-labels">
+                            <span>Historia</span>
+                            <span>Guía local</span>
+                        </div>
+                        <h2>Ruta Cultural e Histórica</h2>
+                        <p>Para visitantes curiosos que quieren entender León desde sus ruinas, su arquitectura, sus museos y su tradición literaria.</p>
+                        <ol class="itinerary-stops">
+                            <li>León Viejo</li>
+                            <li>Catedral y centro histórico</li>
+                            <li>Museo o casa histórica</li>
+                            <li>Recorrido por murales</li>
+                        </ol>
+                        <a class="map-button" href="historia.html"><i data-lucide="send"></i> Explorar cultura</a>
+                    </div>
+                </article>
+
+                <article class="itinerary-card">
+                    <div class="itinerary-image">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Las%20Pe%C3%B1itas%2C%20Nicaragua%20-%20panoramio%20(7).jpg?width=1200" alt="Playa Las Peñitas cerca de León" loading="lazy">
+                        <span><i data-lucide="waves"></i> Día completo</span>
+                    </div>
+                    <div class="itinerary-body">
+                        <div class="itinerary-labels">
+                            <span>Playa</span>
+                            <span>Relax</span>
+                        </div>
+                        <h2>Naturaleza y Playa</h2>
+                        <p>Una salida para bajar el ritmo: playa, manglares, atardecer y una conexión más tranquila con el Pacífico leonés.</p>
+                        <ol class="itinerary-stops">
+                            <li>Traslado a Las Peñitas</li>
+                            <li>Paseo por la costa</li>
+                            <li>Kayak o manglares</li>
+                            <li>Atardecer frente al mar</li>
+                        </ol>
+                        <a class="map-button" href="destinos.html#las-penitas"><i data-lucide="send"></i> Ver playa</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="itinerary-compare-section">
+            <div class="section-heading section-heading-light">
+                <h2>Compara antes de salir</h2>
+                <p>Una guía rápida para elegir el plan que mejor encaja con tu viaje</p>
+            </div>
+
+            <div class="itinerary-table-wrap">
+                <table class="itinerary-table">
+                    <thead>
+                        <tr>
+                            <th>Itinerario</th>
+                            <th>Duración</th>
+                            <th>Experiencia</th>
+                            <th>Recomendado para</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>León en 1 Día</td>
+                            <td>6-8 horas</td>
+                            <td>Cultural y urbana</td>
+                            <td>Visitantes con poco tiempo</td>
+                        </tr>
+                        <tr>
+                            <td>Ruta de Aventura</td>
+                            <td>Medio día</td>
+                            <td>Volcanes y adrenalina</td>
+                            <td>Grupos activos</td>
+                        </tr>
+                        <tr>
+                            <td>Ruta Gastronómica</td>
+                            <td>3-4 horas</td>
+                            <td>Comida típica</td>
+                            <td>Familias y parejas</td>
+                        </tr>
+                        <tr>
+                            <td>Naturaleza y Playa</td>
+                            <td>Día completo</td>
+                            <td>Descanso y paisaje</td>
+                            <td>Viajeros relajados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="itinerary-planning">
+            <div class="section-heading">
+                <h2>Consejos para Planificar</h2>
+                <p>Pequeños detalles que hacen que el recorrido fluya mejor</p>
+            </div>
+
+            <div class="planning-grid">
+                <article class="planning-card">
+                    <i data-lucide="droplets"></i>
+                    <h3>Hidrátate</h3>
+                    <p>León es caluroso casi todo el año. Lleva agua, ropa fresca y pausas entre paradas.</p>
+                </article>
+
+                <article class="planning-card">
+                    <i data-lucide="sun"></i>
+                    <h3>Cuida el sol</h3>
+                    <p>Protector solar, sombrero y lentes ayudan mucho en volcanes, techos y caminatas urbanas.</p>
+                </article>
+
+                <article class="planning-card">
+                    <i data-lucide="wallet"></i>
+                    <h3>Lleva efectivo</h3>
+                    <p>Es útil para mercados, transporte corto, bebidas, entradas pequeñas y comida callejera.</p>
+                </article>
+
+                <article class="planning-card">
+                    <i data-lucide="calendar-check"></i>
+                    <h3>Reserva tours</h3>
+                    <p>Para volcanes, kayak o traslados fuera de la ciudad, conviene coordinar con anticipación.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="food-tour-section">
+            <div class="food-tour-card">
+                <h2>Arma tu propio recorrido</h2>
+                <p>Combina historia, gastronomía, aventura y playa en un itinerario a tu medida. Te ayudamos a ordenar tiempos, traslados y experiencias.</p>
+                <div class="package-actions">
+                    <a class="button button-primary" href="actividades.html">Explorar actividades</a>
+                    <a class="button button-muted" href="contacto.html">Contactar asesor</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h2>Vive León</h2>
+                <p>Descubre la belleza colonial, volcanes impresionantes y playas paradisíacas de León, Nicaragua. Tu aventura comienza aquí.</p>
+                <p class="footer-line"><i data-lucide="map-pin"></i> Calle Central, León, Nicaragua</p>
+            </div>
+
+            <div>
+                <h2>Enlaces Rápidos</h2>
+                <nav class="footer-links" aria-label="Enlaces rápidos">
+                    <a href="../index.html#inicio">Inicio</a>
+                    <a href="destinos.html">Destinos</a>
+                    <a href="gastronomia.html">Gastronomía</a>
+                    <a href="actividades.html">Actividades</a>
+                    <a href="historia.html">Historia</a>
+                    <a href="itinerarios.html">Itinerarios</a>
+                    <a href="galeria.html">Galería</a>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+            </div>
+
+            <div>
+                <h2>Contacto</h2>
+                <div class="footer-contact">
+                    <p><i data-lucide="phone"></i> +505 7740-9289</p>
+                    <p><i data-lucide="phone"></i> +505 5746-1593</p>
+                    <p><i data-lucide="mail"></i> info@viveleon.com.ni</p>
+                </div>
+            </div>
+
+            <div>
+                <h2>Síguenos</h2>
+                <div class="social-links" aria-label="Redes sociales">
+                    <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <p class="copyright">© 2026 Vive León, Nicaragua. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

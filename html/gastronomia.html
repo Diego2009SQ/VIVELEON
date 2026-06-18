@@ -21,10 +21,36 @@
 
         <nav class="main-nav" aria-label="Navegación principal">
             <a href="../index.html#inicio">Inicio</a>
-            <a href="destinos.html">Destinos</a>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                    Destinos <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="destinos.html">Destinos turísticos</a>
+                    <a href="historia.html">Historia y cultura</a>
+                    <a href="itinerarios.html">Itinerarios</a>
+                </div>
+            </div>
             <a class="active" href="gastronomia.html">Gastronomía</a>
-            <a href="actividades.html">Actividades</a>
-            <a href="contacto.html">Contacto</a>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                    Actividades <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="actividades.html">Actividades</a>
+                    <a href="galeria.html">Galería</a>
+                    <a href="eventos.html">Eventos</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                    Contacto <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="contacto.html">Contacto</a>
+                    <a href="como-llegar.html">Cómo llegar</a>
+                </div>
+            </div>
         </nav>
 
         <div class="header-actions" aria-label="Acciones rápidas">
@@ -220,7 +246,11 @@
             <div class="food-tour-card">
                 <h2>¿Quieres un tour gastronómico?</h2>
                 <p>Organiza un recorrido guiado por los mejores lugares de comida en León con expertos locales que conocen cada rincón culinario de la ciudad.</p>
-                <a class="button button-primary" href="contacto.html">Reservar tour gastronómico</a>
+                <div class="package-actions">
+                    <a class="button button-primary" href="contacto.html">Reservar tour gastronómico</a>
+                    <a class="button button-light" href="eventos.html">Ver eventos gastronómicos</a>
+                    <a class="button button-light button-outline" href="itinerarios.html">Armar itinerario</a>
+                </div>
             </div>
         </section>
     </main>
@@ -240,6 +270,12 @@
                     <a href="destinos.html">Destinos</a>
                     <a href="gastronomia.html">Gastronomía</a>
                     <a href="actividades.html">Actividades</a>
+                    <a href="historia.html">Historia</a>
+                    <a href="itinerarios.html">Itinerarios</a>
+                    <a href="galeria.html">Galería</a>
+                    <a href="eventos.html">Eventos</a>
+                    <a href="como-llegar.html">Cómo llegar</a>
+                    <a href="contacto.html">Contacto</a>
                 </nav>
             </div>
 
@@ -266,12 +302,6 @@
         <p class="copyright">© 2026 Vive León, Nicaragua. Todos los derechos reservados.</p>
     </footer>
 
-    <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            if (window.lucide) {
-                window.lucide.createIcons();
-            }
-        });
-    </script>
+    <script src="../script.js"></script>
 </body>
 </html>

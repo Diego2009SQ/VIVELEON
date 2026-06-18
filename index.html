@@ -21,10 +21,36 @@
 
         <nav class="main-nav" aria-label="Navegación principal">
             <a class="active" href="index.html#inicio">Inicio</a>
-            <a href="html/destinos.html">Destinos</a>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                    Destinos <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="html/destinos.html">Destinos turísticos</a>
+                    <a href="html/historia.html">Historia y cultura</a>
+                    <a href="html/itinerarios.html">Itinerarios</a>
+                </div>
+            </div>
             <a href="html/gastronomia.html">Gastronomía</a>
-            <a href="html/actividades.html">Actividades</a>
-            <a href="html/contacto.html">Contacto</a>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                    Actividades <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="html/actividades.html">Actividades</a>
+                    <a href="html/galeria.html">Galería</a>
+                    <a href="html/eventos.html">Eventos</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                    Contacto <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="html/contacto.html">Contacto</a>
+                    <a href="html/como-llegar.html">Cómo llegar</a>
+                </div>
+            </div>
         </nav>
 
         <div class="header-actions" aria-label="Acciones rápidas">
@@ -41,6 +67,8 @@
                 <h1>Bienvenido a León</h1>
                 <p>Ciudad colonial, volcanes impresionantes y playas paradisíacas te esperan</p>
                 <div class="hero-actions">
+                    <a class="button button-primary" href="html/itinerarios.html">Planificar visita</a>
+                    <a class="button button-light" href="html/como-llegar.html">Cómo llegar</a>
                 </div>
             </div>
         </section>
@@ -232,6 +260,7 @@
                 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Street%20in%20Le%C3%B3n%2C%20Nicaragua%206.jpg?width=1000" alt="Fachada azul colonial en León">
                 </div>
             </div>
+            <a class="section-link" href="html/galeria.html">Ver galería completa <span>→</span></a>
         </section>
 
         <section class="section location" id="ubicacion">
@@ -253,7 +282,10 @@
         <section class="contact-cta" id="contacto">
             <h2>¿Listo para tu aventura?</h2>
             <p>Contacta con nosotros y planifica tu viaje a León</p>
-            <a class="cta-button" href="html/contacto.html">Contáctanos <span>→</span></a>
+            <div class="package-actions">
+                <a class="cta-button" href="html/contacto.html">Contáctanos <span>→</span></a>
+                <a class="cta-button cta-button-secondary" href="html/eventos.html">Ver eventos <span>→</span></a>
+            </div>
         </section>
     </main>
 
@@ -272,6 +304,11 @@
                     <a href="html/destinos.html">Destinos</a>
                     <a href="html/gastronomia.html">Gastronomía</a>
                     <a href="html/actividades.html">Actividades</a>
+                    <a href="html/historia.html">Historia</a>
+                    <a href="html/itinerarios.html">Itinerarios</a>
+                    <a href="html/galeria.html">Galería</a>
+                    <a href="html/eventos.html">Eventos</a>
+                    <a href="html/como-llegar.html">Cómo llegar</a>
                 </nav>
             </div>
 
@@ -298,12 +335,6 @@
         <p class="copyright">© 2026 Vive León, Nicaragua. Todos los derechos reservados.</p>
     </footer>
 
-    <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            if (window.lucide) {
-                window.lucide.createIcons();
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>

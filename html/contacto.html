@@ -21,10 +21,36 @@
 
         <nav class="main-nav" aria-label="Navegación principal">
             <a href="../index.html#inicio">Inicio</a>
-            <a href="destinos.html">Destinos</a>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                    Destinos <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="destinos.html">Destinos turísticos</a>
+                    <a href="historia.html">Historia y cultura</a>
+                    <a href="itinerarios.html">Itinerarios</a>
+                </div>
+            </div>
             <a href="gastronomia.html">Gastronomía</a>
-            <a href="actividades.html">Actividades</a>
-            <a class="active" href="contacto.html">Contacto</a>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                    Actividades <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="actividades.html">Actividades</a>
+                    <a href="galeria.html">Galería</a>
+                    <a href="eventos.html">Eventos</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <button class="nav-dropdown-toggle active" type="button" aria-expanded="false" aria-haspopup="true">
+                    Contacto <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a class="active" href="contacto.html">Contacto</a>
+                    <a href="como-llegar.html">Cómo llegar</a>
+                </div>
+            </div>
         </nav>
 
         <div class="header-actions" aria-label="Acciones rápidas">
@@ -193,6 +219,17 @@
                 </article>
             </div>
         </section>
+
+        <section class="food-tour-section">
+            <div class="food-tour-card">
+                <h2>¿Ya sabes cómo llegar?</h2>
+                <p>Revisa opciones de transporte, ubicación y consejos prácticos antes de escribirnos para organizar tu visita.</p>
+                <div class="package-actions">
+                    <a class="button button-primary" href="como-llegar.html">Ver cómo llegar</a>
+                    <a class="button button-light" href="itinerarios.html">Explorar itinerarios</a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -210,6 +247,12 @@
                     <a href="destinos.html">Destinos</a>
                     <a href="gastronomia.html">Gastronomía</a>
                     <a href="actividades.html">Actividades</a>
+                    <a href="historia.html">Historia</a>
+                    <a href="itinerarios.html">Itinerarios</a>
+                    <a href="galeria.html">Galería</a>
+                    <a href="eventos.html">Eventos</a>
+                    <a href="como-llegar.html">Cómo llegar</a>
+                    <a href="contacto.html">Contacto</a>
                 </nav>
             </div>
 
@@ -235,12 +278,6 @@
         <p class="copyright">© 2026 Vive León, Nicaragua. Todos los derechos reservados.</p>
     </footer>
 
-    <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            if (window.lucide) {
-                window.lucide.createIcons();
-            }
-        });
-    </script>
+    <script src="../script.js"></script>
 </body>
 </html>
