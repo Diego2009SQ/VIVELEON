@@ -364,15 +364,15 @@ main > section {
     --hero-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Street%20in%20Le%C3%B3n%2C%20Nicaragua%206.jpg?width=1920");
     position: relative;
     isolation: isolate;
-    min-height: 755px;
+    min-height: 430px;
     display: flex;
     align-items: center;
-    padding: 80px 20px;
+    padding: 70px 20px;
     overflow: hidden;
     color: var(--white);
     background:
-        linear-gradient(90deg, rgba(74, 35, 8, 0.9) 0%, rgba(199, 83, 0, 0.66) 43%, rgba(255, 106, 0, 0.2) 68%, rgba(0, 0, 0, 0.34) 100%),
-        linear-gradient(180deg, rgba(15, 20, 22, 0.18), rgba(15, 20, 22, 0.42)),
+        linear-gradient(105deg, rgba(74, 35, 8, 0.9) 0%, rgba(199, 83, 0, 0.72) 45%, rgba(235, 111, 11, 0.3) 68%, rgba(15, 20, 22, 0.5) 100%),
+        linear-gradient(180deg, rgba(15, 20, 22, 0.1), rgba(15, 20, 22, 0.48)),
         var(--hero-image) var(--hero-position, center) / cover;
 }
 
@@ -391,21 +391,22 @@ main > section {
 .hero-content {
     position: relative;
     z-index: 1;
-    max-width: 700px;
+    width: 100%;
+    max-width: 980px;
 }
 
 .hero h1 {
     margin: 0 0 24px;
-    font-size: clamp(52px, 6vw, 76px);
-    line-height: 1;
+    font-size: clamp(46px, 5vw, 60px);
+    line-height: 1.1;
     letter-spacing: 0;
     text-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
 }
 
 .hero p {
-    max-width: 700px;
+    max-width: 980px;
     margin: 0;
-    font-size: clamp(24px, 3vw, 31px);
+    font-size: clamp(22px, 2.4vw, 28px);
     line-height: 1.35;
     text-shadow: 0 3px 14px rgba(0, 0, 0, 0.26);
 }
@@ -414,7 +415,7 @@ main > section {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
-    margin-top: 44px;
+    margin-top: 34px;
 }
 
 .button {
@@ -525,7 +526,7 @@ main > section {
     --hero-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Street%20in%20Le%C3%B3n%2C%20Nicaragua%206.jpg?width=1920");
     position: relative;
     isolation: isolate;
-    min-height: 410px;
+    min-height: 430px;
     display: flex;
     align-items: center;
     padding: 70px 20px;
@@ -602,7 +603,7 @@ main > section {
 }
 
 .section {
-    padding: 78px 20px 10px;
+    padding: 64px 20px 10px;
 }
 
 .section-soft {
@@ -613,7 +614,7 @@ main > section {
 
 .section-heading {
     max-width: 900px;
-    margin: 0 auto 58px;
+    margin: 0 auto 42px;
     text-align: center;
 }
 
@@ -626,7 +627,7 @@ main > section {
 }
 
 .section-heading p {
-    margin: 26px 0 0;
+    margin: 18px 0 0;
     color: var(--text);
     font-size: 24px;
 }
@@ -729,8 +730,8 @@ main > section {
 }
 
 .gastronomy {
-    padding-top: 118px;
-    padding-bottom: 72px;
+    padding-top: 46px;
+    padding-bottom: 56px;
     background: var(--white);
 }
 
@@ -739,7 +740,7 @@ main > section {
     place-items: center;
     width: 72px;
     height: 72px;
-    margin: 0 auto 26px;
+    margin: 0 auto 20px;
     color: var(--orange);
     background: #ffecd5;
     border-radius: 50%;
@@ -1078,9 +1079,44 @@ main > section {
 
 .help-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
     margin-top: 44px;
+}
+
+.help-actions .button {
+    flex: 0 0 auto;
+    min-width: 220px;
+    min-height: 60px;
+    padding: 16px 32px;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: none;
+    white-space: nowrap;
+}
+
+.help-actions .button-primary {
+    color: var(--white);
+    background: #ff6a00;
+}
+
+.help-actions .button-muted,
+.help-actions .button-light,
+.help-actions .button-outline {
+    color: var(--ink);
+    background: #f0f1f4;
+    backdrop-filter: none;
+}
+
+.help-actions .button-muted:hover,
+.help-actions .button-muted:focus-visible,
+.help-actions .button-light:hover,
+.help-actions .button-light:focus-visible,
+.help-actions .button-outline:hover,
+.help-actions .button-outline:focus-visible {
+    color: var(--orange-dark);
+    background: var(--white);
 }
 
 .food-page-section {
@@ -1245,7 +1281,7 @@ main > section {
 }
 
 .restaurant-section {
-    padding: 82px 20px 72px;
+    padding: 60px 20px 56px;
     background: var(--white);
 }
 
@@ -1342,7 +1378,7 @@ main > section {
 }
 
 .food-tour-section {
-    padding: 96px 20px 80px;
+    padding: 66px 20px 64px;
     background: var(--muted);
     border-top: 4px solid var(--orange-dark);
 }
@@ -1350,7 +1386,7 @@ main > section {
 .food-tour-card {
     max-width: 970px;
     margin: 0 auto;
-    padding: 58px 48px;
+    padding: 42px 42px;
     text-align: center;
     background: linear-gradient(135deg, #fff8ef, #fff4f4);
     border: 2px solid #ffc985;
@@ -1365,7 +1401,7 @@ main > section {
 
 .food-tour-card p {
     max-width: 740px;
-    margin: 0 auto 44px;
+    margin: 0 auto 32px;
     color: var(--text);
     font-size: 23px;
     line-height: 1.55;
@@ -1688,14 +1724,14 @@ main > section {
 }
 
 .package-section {
-    padding: 96px 20px 80px;
+    padding: 66px 20px 64px;
     background: var(--muted);
 }
 
 .package-card {
     max-width: 970px;
     margin: 0 auto;
-    padding: 58px 48px;
+    padding: 42px 42px;
     text-align: center;
     background: linear-gradient(135deg, #fff8ef, #fff4f4);
     border: 2px solid #ffc985;
@@ -1710,7 +1746,7 @@ main > section {
 
 .package-card p {
     max-width: 770px;
-    margin: 0 auto 44px;
+    margin: 0 auto 32px;
     color: var(--text);
     font-size: 23px;
     line-height: 1.55;
@@ -1718,8 +1754,72 @@ main > section {
 
 .package-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
+}
+
+.food-tour-card .package-actions,
+.package-card .package-actions,
+.events-links-card .package-actions {
+    align-items: center;
+    gap: 20px 24px;
+}
+
+.food-tour-card .button,
+.package-card .button,
+.events-links-card .button {
+    flex: 0 0 auto;
+    min-width: 220px;
+    min-height: 60px;
+    padding: 16px 32px;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: none;
+    white-space: nowrap;
+}
+
+.food-tour-card .button-primary,
+.package-card .button-primary,
+.events-links-card .button-primary {
+    color: var(--white);
+    background: #ff6a00;
+}
+
+.food-tour-card .button-muted,
+.food-tour-card .button-light,
+.food-tour-card .button-outline,
+.package-card .button-muted,
+.package-card .button-light,
+.package-card .button-outline,
+.events-links-card .button-muted,
+.events-links-card .button-light,
+.events-links-card .button-outline {
+    color: var(--ink);
+    background: #f0f1f4;
+    backdrop-filter: none;
+}
+
+.food-tour-card .button-muted:hover,
+.food-tour-card .button-muted:focus-visible,
+.food-tour-card .button-light:hover,
+.food-tour-card .button-light:focus-visible,
+.food-tour-card .button-outline:hover,
+.food-tour-card .button-outline:focus-visible,
+.package-card .button-muted:hover,
+.package-card .button-muted:focus-visible,
+.package-card .button-light:hover,
+.package-card .button-light:focus-visible,
+.package-card .button-outline:hover,
+.package-card .button-outline:focus-visible,
+.events-links-card .button-muted:hover,
+.events-links-card .button-muted:focus-visible,
+.events-links-card .button-light:hover,
+.events-links-card .button-light:focus-visible,
+.events-links-card .button-outline:hover,
+.events-links-card .button-outline:focus-visible {
+    color: var(--orange-dark);
+    background: var(--white);
 }
 
 .contact-page-section {
@@ -2065,8 +2165,8 @@ main > section {
 }
 
 .gallery {
-    padding-top: 74px;
-    padding-bottom: 80px;
+    padding-top: 58px;
+    padding-bottom: 60px;
     background: var(--muted);
 }
 
@@ -2630,21 +2730,18 @@ main > section {
         font-size: 16px;
     }
 
-    .hero {
-        min-height: 560px;
+    .hero,
+    .page-hero {
+        min-height: 340px;
         padding: 56px 16px;
         background-position: center;
     }
 
-    .hero h1 {
+    .hero h1,
+    .page-hero h1 {
         margin-bottom: 18px;
-        font-size: 42px;
+        font-size: 38px;
         line-height: 1.05;
-    }
-
-    .hero p {
-        font-size: 20px;
-        line-height: 1.4;
     }
 
     .hero-actions {
@@ -2669,6 +2766,14 @@ main > section {
         padding: 14px 18px;
         font-size: 18px;
         width: 100%;
+    }
+
+    .food-tour-card .button,
+    .package-card .button,
+    .events-links-card .button,
+    .help-actions .button {
+        width: 100%;
+        white-space: normal;
     }
 
     .section,
@@ -2795,16 +2900,6 @@ main > section {
     .activity-card > svg {
         width: 46px;
         height: 46px;
-    }
-
-    .page-hero {
-        min-height: 300px;
-        padding: 54px 16px;
-    }
-
-    .page-hero h1 {
-        margin-bottom: 18px;
-        font-size: 38px;
     }
 
     .page-hero p {
@@ -3008,11 +3103,13 @@ main > section {
         font-size: 15px;
     }
 
-    .hero {
-        min-height: 520px;
+    .hero,
+    .page-hero {
+        min-height: 320px;
     }
 
-    .hero h1 {
+    .hero h1,
+    .page-hero h1 {
         font-size: 36px;
     }
 
